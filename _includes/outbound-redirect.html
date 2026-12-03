@@ -2,6 +2,7 @@
 <header class="page-intro">
   <h1>{{ redirect_name }}</h1>
   <p class="lead">Taking you to {{ redirect_name }}.</p>
+  {% include redirect-spinner.html id="redirect-destination-link" url=redirect_target rel=redirect_rel %}
   <p class="more">
     <a id="redirect-link" href="{{ redirect_target }}" rel="{% if redirect_rel != blank %}{{ redirect_rel }} {% endif %}noopener noreferrer">Continue{% include arrow.html dir="right" %}</a>
   </p>
@@ -13,8 +14,13 @@
   var params = new URLSearchParams(window.location.search);
   var src = String(params.get("src") || "").replace(/[^A-Za-z0-9_-]/g, "").slice(0, 40);
   var link = document.getElementById("redirect-link");
+  var destinationLink = document.getElementById("redirect-destination-link");
 
   if (link) link.href = DESTINATION;
+  if (destinationLink) {
+    destinationLink.href = DESTINATION;
+    destinationLink.textContent = DESTINATION;
+  }
 
   try {
     analytics.capture("link_redirect", {

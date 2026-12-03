@@ -10,6 +10,7 @@ redirect_fallback: "https://apps.apple.com/app/id6841153035?pt=1690941&mt=8"
 <header class="page-intro">
   <h1>Podcast Obsession</h1>
   <p class="lead">Taking you to the App Store.</p>
+  {% include redirect-spinner.html id="podcast-store-destination-link" url="https://apps.apple.com/app/id6841153035?pt=1690941&mt=8" %}
   <p class="more">
     <a id="podcast-store-link" href="https://apps.apple.com/app/id6841153035?pt=1690941&amp;mt=8" rel="noopener noreferrer">Continue to the App Store{% include arrow.html dir="right" %}</a>
   </p>
@@ -23,8 +24,13 @@ redirect_fallback: "https://apps.apple.com/app/id6841153035?pt=1690941&mt=8"
   var target = APP_STORE_URL + "?pt=" + PROVIDER_TOKEN +
     (src ? "&ct=" + encodeURIComponent(src) : "") + "&mt=8";
   var link = document.getElementById("podcast-store-link");
+  var destinationLink = document.getElementById("podcast-store-destination-link");
 
   if (link) link.href = target;
+  if (destinationLink) {
+    destinationLink.href = target;
+    destinationLink.textContent = target;
+  }
 
   try {
     analytics.capture("podcast_redirect", { source: src || "direct" });

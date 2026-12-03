@@ -1,0 +1,9 @@
+<div class="redirect-status">
+  <p class="redirect-spinner" role="status">
+    <span class="spinner" aria-hidden="true"></span>
+    <span>Redirecting…</span>
+  </p>
+  <p class="redirect-destination">
+    <a id="{{ include.id }}" href="{{ include.url | escape }}" rel="{% if include.rel != blank %}{{ include.rel }} {% endif %}noopener noreferrer">{{ include.url | escape }}</a>
+  </p>
+</div>
