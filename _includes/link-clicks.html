@@ -1,0 +1,51 @@
+<script>
+(function () {
+  var path = (location.pathname || "/").replace(/\/+$/, "") || "/";
+  if (path === "/podcast" || path === "/podcast-obsession") return;
+
+  function anchorFrom(target) {
+    var node = target;
+    while (node && node !== document) {
+      if (node.tagName === "A" && node.getAttribute("href")) return node;
+      node = node.parentNode;
+    }
+    return null;
+  }
+
+  function track(event) {
+    var link = anchorFrom(event.target);
+    if (!link) return;
+
+    var url;
+    try {
+      url = new URL(link.href, location.href);
+    } catch (err) {
+      return;
+    }
+    if (url.protocol === "javascript:") return;
+
+    var text = (link.textContent || "").replace(/\s+/g, " ").trim().slice(0, 100);
+    try {
+      analytics.capture("link_click", {
+        href: url.href,
+        host: url.host,
+        text: text,
+        project: link.getAttribute("data-project"),
+        page: location.pathname,
+        external: url.host !== location.host
+      });
+      analytics.flush();
+    } catch (err) {}
+  }
+
+  document.addEventListener("click", function (event) {
+    if (event.button != null && event.button !== 0) return;
+    track(event);
+  });
+
+  document.addEventListener("auxclick", function (event) {
+    if (event.button !== 1) return;
+    track(event);
+  });
+})();
+</script>

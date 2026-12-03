@@ -48,7 +48,7 @@ layout: default
     <li class="entry">
       <h3 class="entry-title">
         {% if project.url %}
-        <a class="entry-link" href="{{ project.url }}" target="_blank" rel="noopener noreferrer">
+        <a class="entry-link" href="{{ project.url }}" data-project="{{ project.name | escape }}" target="_blank" rel="noopener noreferrer">
           <span class="entry-name">{{ project.name }}</span>
           <span class="entry-tag"><span class="entry-dot" aria-hidden="true"></span>{{ project.tag }}</span>
           <span class="entry-go">Visit{% include arrow.html %}<span class="sr-only"> (opens in a new tab)</span></span>
@@ -73,7 +73,7 @@ layout: default
       </div>
       {% if project.app_store_badge and project.url %}
       <div class="entry-badge">
-        <a class="app-store-badge" href="{{ project.url }}" target="_blank" rel="noopener noreferrer">
+        <a class="app-store-badge" href="{{ project.url }}" data-project="{{ project.name | escape }}" target="_blank" rel="noopener noreferrer">
           <img
             src="{{ '/assets/images/download-on-the-app-store.svg' | relative_url }}"
             alt="Download on the App Store"

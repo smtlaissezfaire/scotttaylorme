@@ -30,6 +30,9 @@
     </noscript>
     {% endif %}
     {% include analytics.html %}
+    {% unless page.url == "/podcast/" or page.url == "/podcast-obsession/" %}
+    {% include link-clicks.html %}
+    {% endunless %}
   </head>
   <body>
     <a class="skip-link" href="#content">Skip to content</a>
