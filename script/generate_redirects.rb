@@ -36,6 +36,12 @@ slugs.each do |slug|
   abort "slug collides with an existing path: #{slug}" if reserved.include?(slug)
 end
 
+projects.each do |project|
+  android_slug = project["android_slug"].to_s
+  next if android_slug.empty?
+  abort "project #{project["name"]} android_slug #{android_slug} is not in _data/outbound.yml" unless outbound.any? { |item| item["slug"].to_s == android_slug }
+end
+
 dir = File.join(root, "_redirects")
 Dir.mkdir(dir) unless Dir.exist?(dir)
 

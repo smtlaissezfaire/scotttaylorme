@@ -1,6 +1,10 @@
 # Homepage links that are not projects. site_key reads a URL from _config.yml.
 # After adding or removing a slug, run: ruby script/generate_redirects.rb
 
+- title: Podcast Obsession for Android
+  slug: podcast-obsession-android
+  url: https://website-production-13f70842.up.railway.app/android
+
 - title: smtlaissezfaire
   slug: railsnewbie
   url: https://railsnewbie.com

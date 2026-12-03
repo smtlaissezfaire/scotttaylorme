@@ -2,6 +2,8 @@
 # Set url to a full link or leave it blank for no link.
 # Use a blank line inside description: | for paragraph breaks.
 # Set app_store_badge: true to show the Download on the App Store badge.
+# android_slug: shows an "Android (beta)" link under the badge, going to
+#   /<android_slug>/. Define that slug and its url in _data/outbound.yml.
 # slug: homepage links go to /<slug>/, which redirects to url.
 # redirect: send homepage links to an existing path instead of generating one.
 # After adding or removing a slug, run: ruby script/generate_redirects.rb
@@ -54,3 +56,4 @@
   url: https://apps.apple.com/app/id6841153035
   redirect: /podcast-obsession/
   app_store_badge: true
+  android_slug: podcast-obsession-android
