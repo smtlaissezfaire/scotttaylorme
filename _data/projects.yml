@@ -12,10 +12,7 @@
 
 - name: Mailbox Movies
   tag: Software & Business
-  description: |
-    Old-school Netflix-style DVD and Blu-ray rentals by mail — unlimited variety, unbeatable prices, no late fees.
-
-    Why physical media? The best films are often the ones that have stood the test of time, and they're getting harder to find on any single streaming platform — especially as services pull or censor titles that aren't considered politically correct anymore.
+  description: Software and rental business.
   url: https://mailboxmovies.com
 
 - name: Amazon Online Arbitrage
