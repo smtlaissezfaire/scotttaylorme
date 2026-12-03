@@ -1,36 +1,35 @@
 ---
 layout: default
-title: Podcast Obsession
-description: Opening Podcast Obsession on the App Store.
+title: Tailor Made Thoughts
+description: Opening Tailor Made Thoughts.
 permalink: /podcast/
 sitemap: false
 noindex: true
-redirect_fallback: https://apps.apple.com/app/id6841153035
+redirect_fallback: https://taylormadethoughts.com
 ---
 <header class="page-intro">
-  <h1>Podcast Obsession</h1>
-  <p class="lead">Taking you to the App Store.</p>
+  <h1>Tailor Made Thoughts</h1>
+  <p class="lead">Taking you to the podcast.</p>
   <p class="more">
-    <a id="podcast-store-link" href="https://apps.apple.com/app/id6841153035" rel="noopener noreferrer">Continue to the App Store{% include arrow.html dir="right" %}</a>
+    <a id="podcast-link" href="https://taylormadethoughts.com" rel="noopener noreferrer">Continue to Tailor Made Thoughts{% include arrow.html dir="right" %}</a>
   </p>
 </header>
 <script>
 (function () {
-  var APP_STORE_URL = "https://apps.apple.com/app/id6841153035";
+  var DESTINATION = "https://taylormadethoughts.com";
   var params = new URLSearchParams(window.location.search);
   var src = String(params.get("src") || "").replace(/[^A-Za-z0-9_-]/g, "").slice(0, 40);
-  var target = src ? APP_STORE_URL + "?ct=" + encodeURIComponent(src) : APP_STORE_URL;
-  var link = document.getElementById("podcast-store-link");
+  var link = document.getElementById("podcast-link");
 
-  if (link) link.href = target;
+  if (link) link.href = DESTINATION;
 
   try {
-    analytics.capture("podcast_redirect", { source: src || "direct" });
+    analytics.capture("tailor_made_thoughts_redirect", { source: src || "direct" });
     analytics.flush();
   } catch (e) {}
 
   window.setTimeout(function () {
-    window.location.replace(target);
+    window.location.replace(DESTINATION);
   }, 300);
 })();
 </script>
