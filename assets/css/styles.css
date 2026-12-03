@@ -556,6 +556,24 @@ h3,
   margin-top: 0.7rem;
 }
 
+.entry-badge {
+  position: relative;
+  z-index: 1;
+  margin-top: 0.75rem;
+}
+
+.app-store-badge {
+  display: inline-block;
+  line-height: 0;
+  text-decoration: none;
+}
+
+.app-store-badge img {
+  display: block;
+  width: auto;
+  height: 40px;
+}
+
 .arrow {
   width: 0.85rem;
   height: 0.85rem;
