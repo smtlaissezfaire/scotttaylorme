@@ -1,6 +1,7 @@
 # Edit this file to update projects on ScottTaylor.me.
 # Set url to a full link or leave it blank for no link.
 # Use a blank line inside description: | for paragraph breaks.
+# Set app_store_badge: true to show the Download on the App Store badge.
 
 - name: Shunya
   tag: Physical Product
@@ -37,3 +38,9 @@
   tag: Snail Mail Newsletter
   description: A snail-mail newsletter where you simulate being an entrepreneur and practice decision-making under uncertainty — a way to fail, make mistakes, and learn without risking your life savings.
   url: https://opaqueletter.com
+
+- name: Podcast Obsession
+  tag: iPhone App
+  description: A podcast app for going deep. Pick one show as your obsession and work through every episode it's ever released, oldest to newest.
+  url: https://apps.apple.com/app/id6841153035
+  app_store_badge: true

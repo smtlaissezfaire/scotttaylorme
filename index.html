@@ -71,6 +71,19 @@ layout: default
         {% endif %}
         {% endfor %}
       </div>
+      {% if project.app_store_badge and project.url %}
+      <div class="entry-badge">
+        <a class="app-store-badge" href="{{ project.url }}" target="_blank" rel="noopener noreferrer">
+          <img
+            src="{{ '/assets/images/download-on-the-app-store.svg' | relative_url }}"
+            alt="Download on the App Store"
+            width="120"
+            height="40"
+          />
+          <span class="sr-only"> (opens in a new tab)</span>
+        </a>
+      </div>
+      {% endif %}
     </li>
     {% endfor %}
   </ol>
