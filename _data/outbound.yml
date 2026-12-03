@@ -1,0 +1,21 @@
+# Homepage links that are not projects. site_key reads a URL from _config.yml.
+# After adding or removing a slug, run: ruby script/generate_redirects.rb
+
+- title: smtlaissezfaire
+  slug: railsnewbie
+  url: https://railsnewbie.com
+
+- title: LinkedIn
+  slug: linkedin
+  site_key: linkedin_url
+  rel: me
+
+- title: X
+  slug: x
+  site_key: x_url
+  rel: me
+
+- title: GitHub
+  slug: github
+  site_key: github_url
+  rel: me

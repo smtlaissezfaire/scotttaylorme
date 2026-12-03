@@ -26,7 +26,7 @@ layout: default
   <div class="intro-bio">
     <p class="statement">
       I build software under the handle
-      <a href="https://railsnewbie.com" target="_blank" rel="noopener noreferrer"
+      <a href="{{ '/railsnewbie/' | relative_url }}" target="_blank" rel="noopener noreferrer"
         >smtlaissezfaire<span class="sr-only"> (opens in a new tab)</span></a
       >
       and start businesses that solve real problems — from local services in my own backyard to
@@ -45,10 +45,17 @@ layout: default
   </div>
   <ol class="entries">
     {% for project in site.data.projects %}
+    {% if project.redirect %}
+      {% assign project_href = project.redirect | relative_url %}
+    {% elsif project.slug %}
+      {% assign project_href = project.slug | prepend: "/" | append: "/" | relative_url %}
+    {% else %}
+      {% assign project_href = project.url %}
+    {% endif %}
     <li class="entry">
       <h3 class="entry-title">
-        {% if project.url %}
-        <a class="entry-link" href="{{ project.url }}" data-project="{{ project.name | escape }}" target="_blank" rel="noopener noreferrer">
+        {% if project_href != blank %}
+        <a class="entry-link" href="{{ project_href }}" target="_blank" rel="noopener noreferrer">
           <span class="entry-name">{{ project.name }}</span>
           <span class="entry-tag"><span class="entry-dot" aria-hidden="true"></span>{{ project.tag }}</span>
           <span class="entry-go">Visit{% include arrow.html %}<span class="sr-only"> (opens in a new tab)</span></span>
@@ -71,9 +78,9 @@ layout: default
         {% endif %}
         {% endfor %}
       </div>
-      {% if project.app_store_badge and project.url %}
+      {% if project.app_store_badge and project_href != blank %}
       <div class="entry-badge">
-        <a class="app-store-badge" href="{{ project.url }}" data-project="{{ project.name | escape }}" target="_blank" rel="noopener noreferrer">
+        <a class="app-store-badge" href="{{ project_href }}" target="_blank" rel="noopener noreferrer">
           <img
             src="{{ '/assets/images/download-on-the-app-store.svg' | relative_url }}"
             alt="Download on the App Store"

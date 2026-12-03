@@ -3,13 +3,16 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    {%- if page.redirect_slug or page.redirect_fallback -%}
+    {%- include redirect-target.html -%}
+    {%- endif -%}
     <meta
       name="description"
-      content="{% if page.description %}{{ page.description }}{% else %}{{ site.description }}{% endif %}"
+      content="{% if page.redirect_slug and redirect_name != blank %}Opening {{ redirect_name }}.{% elsif page.description %}{{ page.description }}{% else %}{{ site.description }}{% endif %}"
     />
     <meta name="theme-color" content="#f6f4f0" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#141311" media="(prefers-color-scheme: dark)" />
-    <title>{% if page.title %}{{ page.title }} — {{ site.title }}{% else %}{{ site.title }}{% endif %}</title>
+    <title>{% if page.redirect_slug and redirect_name != blank %}{{ redirect_name }} — {{ site.title }}{% elsif page.title %}{{ page.title }} — {{ site.title }}{% else %}{{ site.title }}{% endif %}</title>
     <link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -24,15 +27,12 @@
     {% if page.noindex %}
     <meta name="robots" content="noindex, nofollow" />
     {% endif %}
-    {% if page.redirect_fallback %}
+    {% if redirect_target != blank %}
     <noscript>
-      <meta http-equiv="refresh" content="2;url={{ page.redirect_fallback | escape }}" />
+      <meta http-equiv="refresh" content="2;url={{ redirect_target | escape }}" />
     </noscript>
     {% endif %}
     {% include analytics.html %}
-    {% unless page.url == "/podcast/" or page.url == "/podcast-obsession/" %}
-    {% include link-clicks.html %}
-    {% endunless %}
   </head>
   <body>
     <a class="skip-link" href="#content">Skip to content</a>

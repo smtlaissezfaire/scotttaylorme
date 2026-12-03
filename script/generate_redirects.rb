@@ -1,0 +1,63 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# Writes _redirects/<slug>.md from project and outbound data.
+# GitHub Pages builds in safe mode, so a plugin cannot create these pages.
+# Destinations are still read from the data files at build time.
+# Usage: ruby script/generate_redirects.rb [--check]
+
+require "yaml"
+
+root = File.expand_path("..", __dir__)
+check = ARGV.include?("--check")
+reserved = %w[assets failures index podcast podcast-obsession].freeze
+slug_pattern = /\A[a-z0-9]+(?:-[a-z0-9]+)*\z/
+
+projects = YAML.safe_load(File.read(File.join(root, "_data/projects.yml")), permitted_classes: [], aliases: false) || []
+outbound = YAML.safe_load(File.read(File.join(root, "_data/outbound.yml")), permitted_classes: [], aliases: false) || []
+
+slugs = []
+projects.each do |project|
+  slug = project["slug"]
+  next if slug.nil? || slug.to_s.empty?
+  abort "project #{project["name"]} has a slug but no url" if project["url"].to_s.empty?
+  slugs << slug.to_s
+end
+outbound.each do |item|
+  abort "outbound #{item["slug"]} needs a url or site_key" if item["url"].to_s.empty? && item["site_key"].to_s.empty?
+  slugs << item["slug"].to_s
+end
+
+duplicates = slugs.group_by(&:itself).select { |_, items| items.length > 1 }.keys
+abort "duplicate slugs: #{duplicates.join(", ")}" unless duplicates.empty?
+
+slugs.each do |slug|
+  abort "invalid slug: #{slug}" unless slug.match?(slug_pattern)
+  abort "slug collides with an existing path: #{slug}" if reserved.include?(slug)
+end
+
+dir = File.join(root, "_redirects")
+Dir.mkdir(dir) unless Dir.exist?(dir)
+
+expected = {}
+slugs.each do |slug|
+  expected[File.join(dir, "#{slug}.md")] = "---\nredirect_slug: #{slug}\n---\n"
+end
+
+existing = Dir[File.join(dir, "*.md")]
+stale = existing.reject { |path| expected.key?(path) }
+
+if check
+  missing = expected.reject { |path, body| File.exist?(path) && File.read(path) == body }
+  unless missing.empty? && stale.empty?
+    warn "redirect pages are out of date. Run: ruby script/generate_redirects.rb"
+    missing.each_key { |path| warn "  missing or changed: #{path.delete_prefix(root + "/")}" }
+    stale.each { |path| warn "  stale: #{path.delete_prefix(root + "/")}" }
+    abort
+  end
+  exit 0
+end
+
+stale.each { |path| File.delete(path) }
+expected.each { |path, body| File.write(path, body) }
+puts "wrote #{expected.length} redirect pages"
