@@ -21,6 +21,15 @@
     {% if page.url == "/failures/" %}
     {% include failure-hash-redirect.html %}
     {% endif %}
+    {% if page.noindex %}
+    <meta name="robots" content="noindex, nofollow" />
+    {% endif %}
+    {% if page.redirect_fallback %}
+    <noscript>
+      <meta http-equiv="refresh" content="2;url={{ page.redirect_fallback | escape }}" />
+    </noscript>
+    {% endif %}
+    {% include analytics.html %}
   </head>
   <body>
     <a class="skip-link" href="#content">Skip to content</a>
