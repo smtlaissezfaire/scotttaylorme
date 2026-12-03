@@ -2,6 +2,9 @@
 # Set url to a full link or leave it blank for no link.
 # Use a blank line inside description: | for paragraph breaks.
 # Set app_store_badge: true to show the Download on the App Store badge.
+# slug: homepage links go to /<slug>/, which redirects to url.
+# redirect: send homepage links to an existing path instead of generating one.
+# After adding or removing a slug, run: ruby script/generate_redirects.rb
 
 - name: Shunya
   tag: Physical Product
@@ -10,21 +13,25 @@
 
     Shūnya (शून्य) is Sanskrit for nothing, emptiness, void — a name that fits because there's no plastic in it.
   url: https://www.facebook.com/profile.php?id=61567987701264
+  slug: shunya
 
 - name: Mailbox Movies
   tag: Software & Business
   description: Software and rental business.
   url: https://mailboxmovies.com
+  slug: mailbox-movies
 
 - name: Amazon Online Arbitrage
   tag: E-commerce
   description: Finding and reselling products on Amazon — sourcing deals and building a retail operation online.
   url: https://x.com/FlipMeUpScotty
+  slug: online-arbitrage
 
 - name: FBA Prep List
   tag: Directory
   description: A directory of Amazon FBA prep centers.
   url: https://fbapreplist.com
+  slug: fba-prep-list
 
 - name: Tailor Made Thoughts
   tag: Podcast
@@ -33,14 +40,17 @@
 
     Most episodes start with a book — business strategy, personal development, sometimes spirituality — and end somewhere useful: a mental model that reframes how you see a problem, or a tool you can actually use to live and work a little better.
   url: https://taylormadethoughts.com
+  slug: tailor-made-thoughts
 
 - name: Opaque
   tag: Snail Mail Newsletter
   description: A snail-mail newsletter where you simulate being an entrepreneur and practice decision-making under uncertainty — a way to fail, make mistakes, and learn without risking your life savings.
   url: https://opaqueletter.com
+  slug: opaque
 
 - name: Podcast Obsession
   tag: iPhone App
   description: A podcast app for going deep. Pick one show as your obsession and work through every episode it's ever released, oldest to newest.
   url: https://apps.apple.com/app/id6841153035
+  redirect: /podcast-obsession/
   app_store_badge: true

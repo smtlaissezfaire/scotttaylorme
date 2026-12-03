@@ -1,0 +1,33 @@
+{%- include redirect-target.html -%}
+<header class="page-intro">
+  <h1>{{ redirect_name }}</h1>
+  <p class="lead">Taking you to {{ redirect_name }}.</p>
+  <p class="more">
+    <a id="redirect-link" href="{{ redirect_target }}" rel="{% if redirect_rel != blank %}{{ redirect_rel }} {% endif %}noopener noreferrer">Continue{% include arrow.html dir="right" %}</a>
+  </p>
+</header>
+<script>
+(function () {
+  var DESTINATION = {{ redirect_target | jsonify }};
+  var slug = {{ page.redirect_slug | jsonify }};
+  var params = new URLSearchParams(window.location.search);
+  var src = String(params.get("src") || "").replace(/[^A-Za-z0-9_-]/g, "").slice(0, 40);
+  var link = document.getElementById("redirect-link");
+
+  if (link) link.href = DESTINATION;
+
+  try {
+    analytics.capture("link_redirect", {
+      link: slug,
+      destination: DESTINATION,
+      source: src || "direct",
+      page: "home"
+    });
+    analytics.flush();
+  } catch (e) {}
+
+  window.setTimeout(function () {
+    window.location.replace(DESTINATION);
+  }, 300);
+})();
+</script>

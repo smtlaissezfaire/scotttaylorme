@@ -11,3 +11,19 @@ linkedin_url: https://www.linkedin.com/in/smtlaissezfaire/
 # The page shows it at 128px, or 152px from 720px up — never larger than 293px.
 # A bigger file can be swapped in later.
 portrait: /assets/images/scott-taylor.jpg
+
+# Outbound redirect pages. Files in _redirects/ are generated from
+# _data/projects.yml and _data/outbound.yml by script/generate_redirects.rb.
+collections:
+  redirects:
+    output: true
+    permalink: /:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: redirects
+    values:
+      layout: redirect
+      sitemap: false
+      noindex: true

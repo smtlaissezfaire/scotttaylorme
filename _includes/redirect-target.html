@@ -1,0 +1,29 @@
+{%- assign redirect_target = "" -%}
+{%- assign redirect_name = "" -%}
+{%- assign redirect_rel = "" -%}
+{%- if page.redirect_slug -%}
+  {%- for project in site.data.projects -%}
+    {%- if project.slug == page.redirect_slug and project.url != blank -%}
+      {%- assign redirect_target = project.url -%}
+      {%- assign redirect_name = project.name -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- for item in site.data.outbound -%}
+    {%- if item.slug == page.redirect_slug -%}
+      {%- if item.site_key == "linkedin_url" -%}
+        {%- assign redirect_target = site.linkedin_url -%}
+      {%- elsif item.site_key == "x_url" -%}
+        {%- assign redirect_target = site.x_url -%}
+      {%- elsif item.site_key == "github_url" -%}
+        {%- assign redirect_target = site.github_url -%}
+      {%- elsif item.url != blank -%}
+        {%- assign redirect_target = item.url -%}
+      {%- endif -%}
+      {%- assign redirect_name = item.title -%}
+      {%- assign redirect_rel = item.rel -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- elsif page.redirect_fallback -%}
+  {%- assign redirect_target = page.redirect_fallback -%}
+  {%- assign redirect_name = page.title -%}
+{%- endif -%}
