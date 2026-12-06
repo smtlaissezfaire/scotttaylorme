@@ -57,3 +57,9 @@
   redirect: /podcast-obsession/
   app_store_badge: true
   android_slug: podcast-obsession-android
+
+- name: Poker for Trading
+  tag: Learning App
+  description: Daily 5–10 minute poker lessons, each paired with its trading equivalent — pot odds become risk/reward, bankrolls become position sizing, tilt becomes revenge trading.
+  url: https://pokerfortrading.com
+  slug: poker-for-trading
