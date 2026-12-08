@@ -1,4 +1,5 @@
-# Homepage links that are not projects. site_key reads a URL from _config.yml.
+# Outbound links that are not projects. Each needs url, site_key (reads a URL
+# from _config.yml), or book (see below).
 # After adding or removing a slug, run: ruby script/generate_redirects.rb
 
 - title: Podcast Obsession for Android
@@ -23,3 +24,11 @@
   slug: github
   site_key: github_url
   rel: me
+
+# book: <slug> builds the Amazon URL from _books/<slug>.md (asin) and
+# amazon_tag in _config.yml. page sets the analytics page (default "home").
+- title: You Can Just Do Things on Amazon
+  slug: amazon-you-can-just-do-things
+  book: you-can-just-do-things
+  rel: sponsored
+  page: books
