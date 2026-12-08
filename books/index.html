@@ -1,0 +1,36 @@
+---
+layout: default
+title: Books
+description: Scott Taylor’s reading notes on books.
+permalink: /books/
+---
+<header class="page-intro">
+  <h1>Books</h1>
+  <p class="lead">Notes from books I’ve read.</p>
+</header>
+
+{%- comment -%}
+  Newest first. Give each book a date in its front matter; Jekyll treats a
+  book without one as dated at build time, so it would sort to the top.
+{%- endcomment -%}
+{%- assign books = site.books | sort: "date" | reverse -%}
+<ul class="entries book-list">
+  {% for book in books %}
+  <li class="entry">
+    <h2 class="entry-title">
+      <a class="entry-link" href="{{ book.url | relative_url }}">
+        <span class="entry-name">{{ book.title }}</span>
+        {% if book.author != blank %}
+        <span class="entry-tag"><span class="entry-dot" aria-hidden="true"></span>{{ book.author }}</span>
+        {% endif %}
+        <span class="entry-go">Read{% include arrow.html dir="right" %}</span>
+      </a>
+    </h2>
+    {% if book.summary != blank %}
+    <div class="entry-description">
+      <p>{{ book.summary }}</p>
+    </div>
+    {% endif %}
+  </li>
+  {% endfor %}
+</ul>

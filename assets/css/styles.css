@@ -384,6 +384,13 @@ h3,
   border-bottom-color: var(--accent);
 }
 
+.more-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+}
+
 .redirect-status {
   margin: 1.15rem 0 0;
 }
@@ -458,7 +465,8 @@ h3,
   border-top: 1px solid var(--rule);
 }
 
-.failure-list {
+.failure-list,
+.book-list {
   margin-top: 1.75rem;
 }
 
@@ -741,6 +749,34 @@ h3,
 
 .prose li + li {
   margin-top: 0.55rem;
+}
+
+.prose .page-intro .book-subtitle {
+  margin: 0.45rem 0 0;
+  max-width: 34rem;
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.4;
+}
+
+.book-buy .more {
+  margin-top: 1rem;
+}
+
+.prose .book-buy .more a {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.prose .book-buy .more a:hover {
+  color: var(--accent);
+}
+
+.prose .page-intro .disclosure {
+  margin: 0.4rem 0 0;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  line-height: 1.4;
 }
 
 .shot {

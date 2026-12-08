@@ -12,12 +12,19 @@ linkedin_url: https://www.linkedin.com/in/smtlaissezfaire/
 # A bigger file can be swapped in later.
 portrait: /assets/images/scott-taylor.jpg
 
+# Amazon Associates tag. Book redirects in _data/outbound.yml (book: <slug>)
+# build https://www.amazon.com/dp/<asin>?tag=<amazon_tag> from _books/<slug>.md.
+amazon_tag: taylormadetho-20
+
 # Outbound redirect pages. Files in _redirects/ are generated from
 # _data/projects.yml and _data/outbound.yml by script/generate_redirects.rb.
 collections:
   redirects:
     output: true
     permalink: /:name/
+  books:
+    output: true
+    permalink: /books/:name/
 
 defaults:
   - scope:
@@ -27,3 +34,8 @@ defaults:
       layout: redirect
       sitemap: false
       noindex: true
+  - scope:
+      path: ""
+      type: books
+    values:
+      layout: book

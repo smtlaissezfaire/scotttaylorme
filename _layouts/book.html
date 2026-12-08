@@ -1,0 +1,32 @@
+---
+layout: default
+---
+{%- comment -%}
+  Book notes page. The Amazon link goes through the on-site redirect
+  /amazon-<slug>/, defined in _data/outbound.yml with book: <slug>.
+{%- endcomment -%}
+{%- assign amazon_slug = page.slug | prepend: "amazon-" -%}
+{%- assign amazon_redirect = site.data.outbound | where: "slug", amazon_slug | first -%}
+<p class="back-link"><a href="{{ '/books/' | relative_url }}">{% include arrow.html dir="left" %}Back to books</a></p>
+<article class="prose book">
+  <header class="page-intro">
+    <h1>{{ page.title }}</h1>
+    {% if page.subtitle != blank %}
+    <p class="book-subtitle">{{ page.subtitle }}</p>
+    {% endif %}
+    <p class="lead">by {{ page.author }}</p>
+    {% if page.asin != blank and amazon_redirect %}
+    <div class="book-buy">
+      <p class="more">
+        <a href="{{ amazon_slug | prepend: '/' | append: '/' | relative_url }}" target="_blank" rel="sponsored noopener"
+          >Buy on Amazon{% include arrow.html %}<span class="sr-only"> (opens in a new tab)</span></a
+        >
+      </p>
+      <p class="disclosure">As an Amazon Associate I earn from qualifying purchases.</p>
+    </div>
+    {% endif %}
+  </header>
+  <div class="book-notes">
+    {{ content }}
+  </div>
+</article>

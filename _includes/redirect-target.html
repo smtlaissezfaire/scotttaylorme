@@ -1,6 +1,7 @@
 {%- assign redirect_target = "" -%}
 {%- assign redirect_name = "" -%}
 {%- assign redirect_rel = "" -%}
+{%- assign redirect_page = "home" -%}
 {%- if page.redirect_slug -%}
   {%- for project in site.data.projects -%}
     {%- if project.slug == page.redirect_slug and project.url != blank -%}
@@ -16,11 +17,19 @@
         {%- assign redirect_target = site.x_url -%}
       {%- elsif item.site_key == "github_url" -%}
         {%- assign redirect_target = site.github_url -%}
+      {%- elsif item.book -%}
+        {%- assign redirect_book = site.books | where: "slug", item.book | first -%}
+        {%- if redirect_book and redirect_book.asin -%}
+          {%- capture redirect_target -%}https://www.amazon.com/dp/{{ redirect_book.asin }}?tag={{ site.amazon_tag }}{%- endcapture -%}
+        {%- endif -%}
       {%- elsif item.url != blank -%}
         {%- assign redirect_target = item.url -%}
       {%- endif -%}
       {%- assign redirect_name = item.title -%}
       {%- assign redirect_rel = item.rel -%}
+      {%- if item.page -%}
+        {%- assign redirect_page = item.page -%}
+      {%- endif -%}
     {%- endif -%}
   {%- endfor -%}
 {%- elsif page.redirect_fallback -%}
