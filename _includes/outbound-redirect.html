@@ -27,7 +27,7 @@
       link: slug,
       destination: DESTINATION,
       source: src || "direct",
-      page: "home"
+      page: {{ redirect_page | default: "home" | jsonify }}
     });
     analytics.flush();
   } catch (e) {}

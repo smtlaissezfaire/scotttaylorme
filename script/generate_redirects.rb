@@ -6,11 +6,12 @@
 # Destinations are still read from the data files at build time.
 # Usage: ruby script/generate_redirects.rb [--check]
 
+require "date"
 require "yaml"
 
 root = File.expand_path("..", __dir__)
 check = ARGV.include?("--check")
-reserved = %w[assets failures index podcast podcast-obsession].freeze
+reserved = %w[assets books failures index podcast podcast-obsession].freeze
 slug_pattern = /\A[a-z0-9]+(?:-[a-z0-9]+)*\z/
 
 projects = YAML.safe_load(File.read(File.join(root, "_data/projects.yml")), permitted_classes: [], aliases: false) || []
@@ -23,8 +24,23 @@ projects.each do |project|
   abort "project #{project["name"]} has a slug but no url" if project["url"].to_s.empty?
   slugs << slug.to_s
 end
+# Book front matter (asin) for outbound entries with book: <slug>.
+def book_front_matter(root, slug)
+  path = File.join(root, "_books", "#{slug}.md")
+  return nil unless File.exist?(path)
+  match = File.read(path).match(/\A---\s*\n(.*?)\n---\s*\n/m)
+  match ? (YAML.safe_load(match[1], permitted_classes: [Date], aliases: false) || {}) : {}
+end
+
 outbound.each do |item|
-  abort "outbound #{item["slug"]} needs a url or site_key" if item["url"].to_s.empty? && item["site_key"].to_s.empty?
+  if item["url"].to_s.empty? && item["site_key"].to_s.empty? && item["book"].to_s.empty?
+    abort "outbound #{item["slug"]} needs a url, site_key, or book"
+  end
+  unless item["book"].to_s.empty?
+    book = book_front_matter(root, item["book"])
+    abort "outbound #{item["slug"]} book #{item["book"]} is not in _books/" if book.nil?
+    abort "outbound #{item["slug"]} book #{item["book"]} has no asin" if book["asin"].to_s.empty?
+  end
   slugs << item["slug"].to_s
 end
 
