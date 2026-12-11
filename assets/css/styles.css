@@ -779,6 +779,52 @@ h3,
   line-height: 1.4;
 }
 
+.prose .page-intro .book-read-date {
+  margin: 0.3rem 0 0;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+.entry-date {
+  margin: 0.35rem 0 0;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+.book-original-notes {
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rule);
+}
+
+.original-notes-list {
+  display: grid;
+  gap: 1.25rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.prose .original-notes-list li + li {
+  margin-top: 0;
+}
+
+.original-notes-list a {
+  display: block;
+  border-radius: 8px;
+}
+
+.original-notes-list img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+}
+
 .shot {
   margin: 1.15rem 0 1.45rem;
 }
