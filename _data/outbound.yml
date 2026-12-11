@@ -32,3 +32,9 @@
   book: you-can-just-do-things
   rel: sponsored
   page: books
+
+- title: The Right It on Amazon
+  slug: amazon-the-right-it
+  book: the-right-it
+  rel: sponsored
+  page: books
