@@ -7,9 +7,26 @@ layout: default
 {%- endcomment -%}
 {%- assign amazon_slug = page.slug | prepend: "amazon-" -%}
 {%- assign amazon_redirect = site.data.outbound | where: "slug", amazon_slug | first -%}
+{%- comment -%}
+  Cover: front matter `cover:` wins; otherwise use assets/books/<slug>/cover.jpg
+  when that file exists.
+{%- endcomment -%}
+{%- assign cover_path = "/assets/books/" | append: page.slug | append: "/cover.jpg" -%}
+{%- assign cover_file = site.static_files | where: "path", cover_path | first -%}
+{%- if page.cover and page.cover != "" -%}
+  {%- assign cover_src = page.cover -%}
+{%- elsif cover_file -%}
+  {%- assign cover_src = cover_path -%}
+{%- else -%}
+  {%- assign cover_src = nil -%}
+{%- endif -%}
 <p class="back-link"><a href="{{ '/books/' | relative_url }}">{% include arrow.html dir="left" %}Back to books</a></p>
 <article class="prose book">
-  <header class="page-intro">
+  <header class="page-intro{% if cover_src %} book-intro{% endif %}">
+    {%- if cover_src %}
+    <img class="book-cover" src="{{ cover_src | relative_url }}" alt="Cover of {{ page.title | escape }}" decoding="async">
+    <div class="book-intro-text">
+    {%- endif %}
     <h1>{{ page.title }}</h1>
     {% if page.subtitle != blank %}
     <p class="book-subtitle">{{ page.subtitle }}</p>
@@ -28,6 +45,9 @@ layout: default
       <p class="disclosure">As an Amazon Associate I earn from qualifying purchases.</p>
     </div>
     {% endif %}
+    {%- if cover_src %}
+    </div>
+    {%- endif %}
   </header>
   {% if page.youtube_id and page.youtube_id != "" %}
   {%- assign youtube_fallback_title = page.title | append: " video" -%}

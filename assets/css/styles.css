@@ -793,6 +793,49 @@ h3,
   line-height: 1.4;
 }
 
+.book-cover,
+.book-thumb {
+  display: block;
+  flex-shrink: 0;
+  height: auto;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  background: var(--portrait-mat);
+  box-shadow: 0 0 0 1px var(--rule), 0 8px 18px -12px rgba(28, 24, 18, 0.45);
+}
+
+.book-intro {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.1rem;
+}
+
+.book-cover {
+  width: 96px;
+  border-radius: 6px;
+}
+
+.book-intro-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.book-entry {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.book-thumb {
+  width: 64px;
+  border-radius: 4px;
+}
+
+.book-entry-text {
+  flex: 1;
+  min-width: 0;
+}
+
 .book-video {
   width: 100%;
   max-width: 38rem;
@@ -881,6 +924,22 @@ h3,
 
   .intro h1 {
     font-size: 2.7rem;
+  }
+
+  .book-intro {
+    gap: 1.75rem;
+  }
+
+  .book-cover {
+    width: 140px;
+  }
+
+  .book-entry {
+    gap: 1.25rem;
+  }
+
+  .book-thumb {
+    width: 80px;
   }
 }
 
