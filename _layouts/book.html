@@ -33,18 +33,15 @@ layout: default
     {{ content }}
   </div>
   {%- if page.original_notes and page.original_notes.size > 0 %}
-  <section class="book-original-notes" aria-labelledby="original-notes-heading">
-    <h2 id="original-notes-heading">Original notes</h2>
-    <ol class="original-notes-list">
-      {% for image in page.original_notes %}
-      <li>
-        <a href="{{ image | relative_url }}" target="_blank" rel="noopener"
-          ><img src="{{ image | relative_url }}" alt="Handwritten notes, page {{ forloop.index }}" loading="lazy" decoding="async"
-          /><span class="sr-only"> (opens full size in a new tab)</span></a
-        >
-      </li>
-      {% endfor %}
-    </ol>
+  <section class="book-original-notes" aria-label="Original notes">
+    <p>
+      Original notes:
+      {% for image in page.original_notes -%}
+      <a href="{{ image | relative_url }}" target="_blank" rel="noopener"
+        >Page {{ forloop.index }}<span class="sr-only"> (opens in a new tab)</span></a
+      >{% unless forloop.last %}<span aria-hidden="true"> · </span>{% endunless %}
+      {% endfor -%}
+    </p>
   </section>
   {%- endif %}
 </article>
