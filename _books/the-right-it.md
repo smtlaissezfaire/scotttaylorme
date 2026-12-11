@@ -7,6 +7,8 @@ summary: Notes on testing whether people actually want an idea before building i
 description: Scott Taylor’s reading notes on The Right It by Alberto Savoia.
 date: 2020-06-21
 read_date: 2020-06-21
+youtube_id: 3sUozPcH4fY
+youtube_title: "Stanford Seminar - Build The Right It, Alberto Savoia of Google"
 original_notes:
   - /assets/books/the-right-it/page-1.jpg
   - /assets/books/the-right-it/page-2.jpg

@@ -16,7 +16,20 @@ permalink: /books/
 {%- assign books = site.books | sort: "date" | reverse -%}
 <ul class="entries book-list">
   {% for book in books %}
-  <li class="entry">
+  {%- assign cover_path = "/assets/books/" | append: book.slug | append: "/cover.jpg" -%}
+  {%- assign cover_file = site.static_files | where: "path", cover_path | first -%}
+  {%- if book.cover and book.cover != "" -%}
+    {%- assign cover_src = book.cover -%}
+  {%- elsif cover_file -%}
+    {%- assign cover_src = cover_path -%}
+  {%- else -%}
+    {%- assign cover_src = nil -%}
+  {%- endif %}
+  <li class="entry{% if cover_src %} book-entry{% endif %}">
+    {%- if cover_src %}
+    <img class="book-thumb" src="{{ cover_src | relative_url }}" alt="Cover of {{ book.title | escape }}" loading="lazy" decoding="async">
+    <div class="book-entry-text">
+    {%- endif %}
     <h2 class="entry-title">
       <a class="entry-link" href="{{ book.url | relative_url }}">
         <span class="entry-name">{{ book.title }}</span>
@@ -34,6 +47,9 @@ permalink: /books/
       <p>{{ book.summary }}</p>
     </div>
     {% endif %}
+    {%- if cover_src %}
+    </div>
+    {%- endif %}
   </li>
   {% endfor %}
 </ul>
