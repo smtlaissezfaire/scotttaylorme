@@ -26,6 +26,9 @@ permalink: /books/
         <span class="entry-go">Read{% include arrow.html dir="right" %}</span>
       </a>
     </h2>
+    {%- if book.read_date %}
+    <p class="entry-date">Read <time datetime="{{ book.read_date | date: '%Y-%m-%d' }}">{{ book.read_date | date: "%B %-d, %Y" }}</time></p>
+    {%- endif %}
     {% if book.summary != blank %}
     <div class="entry-description">
       <p>{{ book.summary }}</p>
