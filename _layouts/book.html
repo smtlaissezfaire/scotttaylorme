@@ -29,6 +29,21 @@ layout: default
     </div>
     {% endif %}
   </header>
+  {% if page.youtube_id and page.youtube_id != "" %}
+  {%- assign youtube_fallback_title = page.title | append: " video" -%}
+  {%- assign youtube_title = page.youtube_title | default: youtube_fallback_title -%}
+  {%- comment -%} Optional embed: set youtube_id (and optionally youtube_title) in front matter. {%- endcomment -%}
+  <div class="book-video">
+    <iframe
+      src="https://www.youtube-nocookie.com/embed/{{ page.youtube_id | url_encode }}"
+      title="{{ youtube_title | escape }}"
+      loading="lazy"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      referrerpolicy="strict-origin-when-cross-origin"
+      allowfullscreen
+    ></iframe>
+  </div>
+  {%- endif %}
   <div class="book-notes">
     {{ content }}
   </div>
