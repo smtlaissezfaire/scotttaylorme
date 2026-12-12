@@ -2,6 +2,9 @@ title: Scott Taylor
 description: Scott Taylor — entrepreneur and software developer in the Bay Area.
 url: https://scotttaylor.me
 
+plugins:
+  - jekyll-sitemap
+
 github_url: https://github.com/smtlaissezfaire
 x_url: https://x.com/smtlaissezfaire
 linkedin_url: https://www.linkedin.com/in/smtlaissezfaire/

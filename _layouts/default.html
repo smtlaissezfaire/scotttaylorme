@@ -26,6 +26,8 @@
     {% endif %}
     {% if page.noindex %}
     <meta name="robots" content="noindex, nofollow" />
+    {% else %}
+    <link rel="canonical" href="{{ page.url | absolute_url }}" />
     {% endif %}
     {% if redirect_target != blank %}
     <noscript>
