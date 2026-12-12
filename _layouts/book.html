@@ -81,7 +81,12 @@ layout: default
       {%- for ref in page.references %}
       {%- assign ref_book = nil -%}
       {%- assign ref_redirect = nil -%}
-      {%- if ref.slug != blank -%}
+      {%- comment -%} `nil != blank` is true in Liquid, so normalize optional fields to strings first. {%- endcomment -%}
+      {%- assign ref_slug = ref.slug | strip -%}
+      {%- assign ref_asin = ref.asin | strip -%}
+      {%- assign ref_author = ref.author | strip -%}
+      {%- assign ref_note = ref.note | strip -%}
+      {%- if ref_slug != "" -%}
         {%- assign ref_book = site.books | where: "slug", ref.slug | first -%}
         {%- assign ref_amazon_slug = ref.slug | prepend: "amazon-" -%}
         {%- assign ref_redirect = site.data.outbound | where: "slug", ref_amazon_slug | first -%}
@@ -89,7 +94,7 @@ layout: default
       <li>
         {%- if ref_book -%}
         <a class="book-reference-title" href="{{ ref_book.url | relative_url }}">{{ ref.title | escape }}</a>
-        {%- elsif ref.asin != blank and ref_redirect -%}
+        {%- elsif ref_asin != "" and ref_redirect -%}
         {%- assign references_affiliate = true -%}
         <a class="book-reference-title" href="{{ ref_amazon_slug | prepend: '/' | append: '/' | relative_url }}" target="_blank" rel="sponsored noopener"
           >{{ ref.title | escape }}<span class="sr-only"> (opens in a new tab)</span></a
@@ -97,17 +102,18 @@ layout: default
         {%- else -%}
         <span class="book-reference-title">{{ ref.title | escape }}</span>
         {%- endif -%}
-        {%- if ref.author != blank %}
-        <span class="book-reference-meta">by {{ ref.author | escape }}</span>
+        {%- if ref_author != "" %}
+        <span class="book-reference-meta">by {{ ref_author | escape }}</span>
         {%- endif -%}
-        {%- if ref.note != blank %}
-        <span class="book-reference-meta">({{ ref.note | escape }})</span>
+        {%- if ref_note != "" %}
+        <span class="book-reference-meta">({{ ref_note | escape }})</span>
         {%- endif %}
       </li>
       {%- endfor %}
     </ul>
-    {%- if page.reference_people != blank %}
-    <p class="book-reference-people">People mentioned: {{ page.reference_people | join: ", " | escape }}</p>
+    {%- assign reference_people = page.reference_people | join: ", " | strip -%}
+    {%- if reference_people != "" %}
+    <p class="book-reference-people">People mentioned: {{ reference_people | escape }}</p>
     {%- endif %}
     {%- if references_affiliate %}
     <p class="disclosure">As an Amazon Associate I earn from qualifying purchases.</p>
