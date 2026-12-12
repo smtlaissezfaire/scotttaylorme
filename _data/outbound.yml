@@ -38,3 +38,217 @@
   book: the-right-it
   rel: sponsored
   page: books
+
+# Books with notes on this site (book: <slug>).
+
+- title: "The Power of Pull on Amazon"
+  slug: amazon-the-power-of-pull
+  book: the-power-of-pull
+  rel: sponsored
+  page: books
+
+- title: "Nail It Then Scale It on Amazon"
+  slug: amazon-nail-it-then-scale-it
+  book: nail-it-then-scale-it
+  rel: sponsored
+  page: books
+
+- title: "The 4-Hour Workweek on Amazon"
+  slug: amazon-the-4-hour-workweek
+  book: the-4-hour-workweek
+  rel: sponsored
+  page: books
+
+- title: "The 7 Day Startup on Amazon"
+  slug: amazon-the-7-day-startup
+  book: the-7-day-startup
+  rel: sponsored
+  page: books
+
+# Books referenced in book notes (references: in _books/*.md).
+
+- title: "The Goal: A Process of Ongoing Improvement on Amazon"
+  slug: amazon-the-goal
+  url: https://www.amazon.com/dp/0884271951?tag=taylormadetho-20
+  rel: sponsored
+  page: books
+
+- title: "Freedom from Command and Control on Amazon"
+  slug: amazon-freedom-from-command-and-control
+  url: https://www.amazon.com/dp/0954618300?tag=taylormadetho-20
+  rel: sponsored
+  page: books
+
+- title: "Why Greatness Cannot Be Planned: The Myth of the Objective on Amazon"
+  slug: amazon-why-greatness-cannot-be-planned
+  url: https://www.amazon.com/dp/3319155237?tag=taylormadetho-20
+  rel: sponsored
+  page: books
+
+- title: "The ONE Thing on Amazon"
+  slug: amazon-the-one-thing
+  url: https://www.amazon.com/dp/1885167776?tag=taylormadetho-20
+  rel: sponsored
+  page: books
+
+- title: "Antifragile: Things That Gain from Disorder on Amazon"
+  slug: amazon-antifragile
+  url: https://www.amazon.com/dp/0812979680?tag=taylormadetho-20
+  rel: sponsored
+  page: books
+
+- title: "The Systems Bible (3rd ed. of Systemantics) on Amazon"
+  slug: amazon-the-systems-bible
+  url: https://www.amazon.com/dp/0961825170?tag=taylormadetho-20
+  rel: sponsored
+  page: books
+
+- title: "Getting to Plan B: Breaking Through to a Better Business Model on Amazon"
+  slug: amazon-getting-to-plan-b
+  url: https://www.amazon.com/dp/1422126692?tag=taylormadetho-20
+  rel: sponsored
+  page: books
+
+- title: "The Four Steps to the Epiphany on Amazon"
+  slug: amazon-the-four-steps-to-the-epiphany
+  url: https://www.amazon.com/dp/0976470705?tag=taylormadetho-20
+  rel: sponsored
+  page: books
+
+- title: "Boom Start: Principles of Entrepreneurial Marketing on Amazon"
+  slug: amazon-boom-start
+  url: https://www.amazon.com/dp/0757581315?tag=taylormadetho-20
+  rel: sponsored
+  page: books
+
+- title: "Business Model Generation on Amazon"
+  slug: amazon-business-model-generation
+  url: https://www.amazon.com/dp/0470876417?tag=taylormadetho-20
+  rel: sponsored
+  page: books
+
+- title: "The Paradox of Choice: Why More Is Less on Amazon"
+  slug: amazon-the-paradox-of-choice
+  url: https://www.amazon.com/dp/0060005688?tag=taylormadetho-20
+  rel: sponsored
+  page: books
+
+- title: "Crossing the Chasm on Amazon"
+  slug: amazon-crossing-the-chasm
+  url: https://www.amazon.com/dp/0062292986?tag=taylormadetho-20
+  rel: sponsored
+  page: books
+
+- title: "Maxims for Revolutionists on Amazon"
+  slug: amazon-maxims-for-revolutionists
+  url: https://www.amazon.com/dp/1982090030?tag=taylormadetho-20
+  rel: sponsored
+  page: books
+
+- title: "Neuromancer on Amazon"
+  slug: amazon-neuromancer
+  url: https://www.amazon.com/dp/0441007465?tag=taylormadetho-20
+  rel: sponsored
+  page: books
+
+- title: "The Outsider on Amazon"
+  slug: amazon-the-outsider
+  url: https://www.amazon.com/dp/0874772060?tag=taylormadetho-20
+  rel: sponsored
+  page: books
+
+- title: "Zorba the Greek on Amazon"
+  slug: amazon-zorba-the-greek
+  url: https://www.amazon.com/dp/1476782814?tag=taylormadetho-20
+  rel: sponsored
+  page: books
+
+- title: "Letters from a Stoic on Amazon"
+  slug: amazon-letters-from-a-stoic
+  url: https://www.amazon.com/dp/0140442103?tag=taylormadetho-20
+  rel: sponsored
+  page: books
+
+- title: "Dumbing Us Down on Amazon"
+  slug: amazon-dumbing-us-down
+  url: https://www.amazon.com/dp/0865718547?tag=taylormadetho-20
+  rel: sponsored
+  page: books
+
+- title: "The New Global Student on Amazon"
+  slug: amazon-the-new-global-student
+  url: https://www.amazon.com/dp/0307450627?tag=taylormadetho-20
+  rel: sponsored
+  page: books
+
+- title: "The Magic of Thinking Big on Amazon"
+  slug: amazon-the-magic-of-thinking-big
+  url: https://www.amazon.com/dp/0671646788?tag=taylormadetho-20
+  rel: sponsored
+  page: books
+
+- title: "How to Make Millions with Your Ideas on Amazon"
+  slug: amazon-how-to-make-millions-with-your-ideas
+  url: https://www.amazon.com/dp/0452273161?tag=taylormadetho-20
+  rel: sponsored
+  page: books
+
+- title: "Vagabonding on Amazon"
+  slug: amazon-vagabonding
+  url: https://www.amazon.com/dp/0812992180?tag=taylormadetho-20
+  rel: sponsored
+  page: books
+
+- title: "Walden on Amazon"
+  slug: amazon-walden
+  url: https://www.amazon.com/dp/0486284956?tag=taylormadetho-20
+  rel: sponsored
+  page: books
+
+- title: "Less Is More: The Art of Voluntary Poverty on Amazon"
+  slug: amazon-less-is-more
+  url: https://www.amazon.com/dp/0892814314?tag=taylormadetho-20
+  rel: sponsored
+  page: books
+
+- title: "The Monk and the Riddle on Amazon"
+  slug: amazon-the-monk-and-the-riddle
+  url: https://www.amazon.com/dp/1578516447?tag=taylormadetho-20
+  rel: sponsored
+  page: books
+
+- title: "The 80/20 Principle on Amazon"
+  slug: amazon-the-80-20-principle
+  url: https://www.amazon.com/dp/0385491743?tag=taylormadetho-20
+  rel: sponsored
+  page: books
+
+- title: "Secrets of Power Negotiating on Amazon"
+  slug: amazon-secrets-of-power-negotiating
+  url: https://www.amazon.com/dp/1632651963?tag=taylormadetho-20
+  rel: sponsored
+  page: books
+
+- title: "Bargaining for Advantage on Amazon"
+  slug: amazon-bargaining-for-advantage
+  url: https://www.amazon.com/dp/0143036971?tag=taylormadetho-20
+  rel: sponsored
+  page: books
+
+- title: "Getting Past No on Amazon"
+  slug: amazon-getting-past-no
+  url: https://www.amazon.com/dp/0553371312?tag=taylormadetho-20
+  rel: sponsored
+  page: books
+
+- title: "Small Giants on Amazon"
+  slug: amazon-small-giants
+  url: https://www.amazon.com/dp/014310960X?tag=taylormadetho-20
+  rel: sponsored
+  page: books
+
+- title: "Web Marketing That Works: Confessions from the Marketing Trenches on Amazon"
+  slug: amazon-web-marketing-that-works
+  url: https://www.amazon.com/dp/0730309274?tag=taylormadetho-20
+  rel: sponsored
+  page: books
