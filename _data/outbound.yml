@@ -65,6 +65,90 @@
   rel: sponsored
   page: books
 
+- title: "Customers Included on Amazon"
+  slug: amazon-customers-included
+  book: customers-included
+  rel: sponsored
+  page: books
+
+- title: "Disciplined Entrepreneurship on Amazon"
+  slug: amazon-disciplined-entrepreneurship
+  book: disciplined-entrepreneurship
+  rel: sponsored
+  page: books
+
+- title: "Will It Fly? on Amazon"
+  slug: amazon-will-it-fly
+  book: will-it-fly
+  rel: sponsored
+  page: books
+
+- title: "Lean Customer Development on Amazon"
+  slug: amazon-lean-customer-development
+  book: lean-customer-development
+  rel: sponsored
+  page: books
+
+- title: "Million Dollar Weekend on Amazon"
+  slug: amazon-million-dollar-weekend
+  book: million-dollar-weekend
+  rel: sponsored
+  page: books
+
+- title: "Running Lean on Amazon"
+  slug: amazon-running-lean
+  book: running-lean
+  rel: sponsored
+  page: books
+
+- title: "Scaling Lean on Amazon"
+  slug: amazon-scaling-lean
+  book: scaling-lean
+  rel: sponsored
+  page: books
+
+- title: "Jobs to Be Done on Amazon"
+  slug: amazon-jobs-to-be-done
+  book: jobs-to-be-done
+  rel: sponsored
+  page: books
+
+- title: "Sprint on Amazon"
+  slug: amazon-sprint
+  book: sprint
+  rel: sponsored
+  page: books
+
+- title: "Inspired on Amazon"
+  slug: amazon-inspired
+  book: inspired
+  rel: sponsored
+  page: books
+
+- title: "The Embedded Entrepreneur on Amazon"
+  slug: amazon-the-embedded-entrepreneur
+  book: the-embedded-entrepreneur
+  rel: sponsored
+  page: books
+
+- title: "Demand-Side Sales 101 on Amazon"
+  slug: amazon-demand-side-sales-101
+  book: demand-side-sales-101
+  rel: sponsored
+  page: books
+
+- title: "The Origin and Evolution of New Businesses on Amazon"
+  slug: amazon-the-origin-and-evolution-of-new-businesses
+  book: the-origin-and-evolution-of-new-businesses
+  rel: sponsored
+  page: books
+
+- title: "Effectual Entrepreneurship on Amazon"
+  slug: amazon-effectual-entrepreneurship
+  book: effectual-entrepreneurship
+  rel: sponsored
+  page: books
+
 # Books referenced in book notes (references: in _books/*.md).
 
 - title: "The Goal: A Process of Ongoing Improvement on Amazon"
@@ -250,5 +334,215 @@
 - title: "Web Marketing That Works: Confessions from the Marketing Trenches on Amazon"
   slug: amazon-web-marketing-that-works
   url: https://www.amazon.com/dp/0730309274?tag=taylormadetho-20
+  rel: sponsored
+  page: books
+
+- title: "To Save Everything, Click Here: The Folly of Technological Solutionism on Amazon"
+  slug: amazon-to-save-everything-click-here
+  url: https://www.amazon.com/dp/1610391381?tag=taylormadetho-20
+  rel: sponsored
+  page: books
+
+- title: "Practical Wisdom: The Right Way to Do the Right Thing on Amazon"
+  slug: amazon-practical-wisdom
+  url: https://www.amazon.com/dp/1594485437?tag=taylormadetho-20
+  rel: sponsored
+  page: books
+
+- title: "The Inmates Are Running the Asylum on Amazon"
+  slug: amazon-the-inmates-are-running-the-asylum
+  url: https://www.amazon.com/dp/0672326140?tag=taylormadetho-20
+  rel: sponsored
+  page: books
+
+- title: "Management: Tasks, Responsibilities, Practices on Amazon"
+  slug: amazon-management-tasks-responsibilities-practices
+  url: https://www.amazon.com/dp/0887306152?tag=taylormadetho-20
+  rel: sponsored
+  page: books
+
+- title: "The Lean Startup on Amazon"
+  slug: amazon-the-lean-startup
+  url: https://www.amazon.com/dp/0307887898?tag=taylormadetho-20
+  rel: sponsored
+  page: books
+
+- title: "Setting the Table: The Transforming Power of Hospitality in Business on Amazon"
+  slug: amazon-setting-the-table
+  url: https://www.amazon.com/dp/0060742763?tag=taylormadetho-20
+  rel: sponsored
+  page: books
+
+- title: "The Practice of Management on Amazon"
+  slug: amazon-the-practice-of-management
+  url: https://www.amazon.com/dp/0060878975?tag=taylormadetho-20
+  rel: sponsored
+  page: books
+
+- title: "Inbound Marketing: Get Found Using Google, Social Media, and Blogs on Amazon"
+  slug: amazon-inbound-marketing
+  url: https://www.amazon.com/dp/0470499311?tag=taylormadetho-20
+  rel: sponsored
+  page: books
+
+- title: "The Founder's Dilemmas: Anticipating and Avoiding the Pitfalls That Can Sink a Startup on Amazon"
+  slug: amazon-the-founders-dilemmas
+  url: https://www.amazon.com/dp/0691158304?tag=taylormadetho-20
+  rel: sponsored
+  page: books
+
+- title: "Inside the Tornado on Amazon"
+  slug: amazon-inside-the-tornado
+  url: https://www.amazon.com/dp/0060745819?tag=taylormadetho-20
+  rel: sponsored
+  page: books
+
+- title: "Virtual Freedom on Amazon"
+  slug: amazon-virtual-freedom
+  url: https://www.amazon.com/dp/1939529743?tag=taylormadetho-20
+  rel: sponsored
+  page: books
+
+- title: "Purple Cow on Amazon"
+  slug: amazon-purple-cow
+  url: https://www.amazon.com/dp/1591843170?tag=taylormadetho-20
+  rel: sponsored
+  page: books
+
+- title: "Ask on Amazon"
+  slug: amazon-ask
+  url: https://www.amazon.com/dp/1939447720?tag=taylormadetho-20
+  rel: sponsored
+  page: books
+
+- title: "Diffusion of Innovations on Amazon"
+  slug: amazon-diffusion-of-innovations
+  url: https://www.amazon.com/dp/0743222091?tag=taylormadetho-20
+  rel: sponsored
+  page: books
+
+- title: "Let Go on Amazon"
+  slug: amazon-let-go
+  url: https://www.amazon.com/dp/0997082348?tag=taylormadetho-20
+  rel: sponsored
+  page: books
+
+- title: "The Ultimate Sales Machine on Amazon"
+  slug: amazon-the-ultimate-sales-machine
+  url: https://www.amazon.com/dp/1591842158?tag=taylormadetho-20
+  rel: sponsored
+  page: books
+
+- title: "The Knack: How Street-Smart Entrepreneurs Learn to Handle Whatever Comes Up on Amazon"
+  slug: amazon-the-knack
+  url: https://www.amazon.com/dp/1591842212?tag=taylormadetho-20
+  rel: sponsored
+  page: books
+
+- title: "All Marketers Are Liars (All Marketers Tell Stories) on Amazon"
+  slug: amazon-all-marketers-are-liars
+  url: https://www.amazon.com/dp/1591845335?tag=taylormadetho-20
+  rel: sponsored
+  page: books
+
+- title: "Never Split the Difference: Negotiating As If Your Life Depended On It on Amazon"
+  slug: amazon-never-split-the-difference
+  url: https://www.amazon.com/dp/0062407805?tag=taylormadetho-20
+  rel: sponsored
+  page: books
+
+- title: "Good to Great: Why Some Companies Make the Leap...and Others Don't on Amazon"
+  slug: amazon-good-to-great
+  url: https://www.amazon.com/dp/0066620996?tag=taylormadetho-20
+  rel: sponsored
+  page: books
+
+- title: "The Power of Habit: Why We Do What We Do in Life and Business on Amazon"
+  slug: amazon-the-power-of-habit
+  url: https://www.amazon.com/dp/081298160X?tag=taylormadetho-20
+  rel: sponsored
+  page: books
+
+- title: "Tiny Habits: The Small Changes That Change Everything on Amazon"
+  slug: amazon-tiny-habits
+  url: https://www.amazon.com/dp/0358003326?tag=taylormadetho-20
+  rel: sponsored
+  page: books
+
+- title: "The Business Model Innovation Factory: How to Stay Relevant When The World is Changing on Amazon"
+  slug: amazon-the-business-model-innovation-factory
+  url: https://www.amazon.com/dp/1118149564?tag=taylormadetho-20
+  rel: sponsored
+  page: books
+
+- title: "Badass: Making Users Awesome on Amazon"
+  slug: amazon-badass-making-users-awesome
+  url: https://www.amazon.com/dp/1491919019?tag=taylormadetho-20
+  rel: sponsored
+  page: books
+
+- title: "The Innovator's Solution: Creating and Sustaining Successful Growth on Amazon"
+  slug: amazon-the-innovators-solution
+  url: https://www.amazon.com/dp/1578518520?tag=taylormadetho-20
+  rel: sponsored
+  page: books
+
+- title: "The Toyota Way: 14 Management Principles from the World's Greatest Manufacturer on Amazon"
+  slug: amazon-the-toyota-way
+  url: https://www.amazon.com/dp/0071392319?tag=taylormadetho-20
+  rel: sponsored
+  page: books
+
+- title: "What Customers Want: Using Outcome-Driven Innovation to Create Breakthrough Products and Services on Amazon"
+  slug: amazon-what-customers-want
+  url: https://www.amazon.com/dp/0071408673?tag=taylormadetho-20
+  rel: sponsored
+  page: books
+
+- title: "Winning at New Products: Creating Value Through Innovation on Amazon"
+  slug: amazon-winning-at-new-products
+  url: https://www.amazon.com/dp/0465093329?tag=taylormadetho-20
+  rel: sponsored
+  page: books
+
+- title: "Innovation to the Core: A Blueprint for Transforming the Way Your Company Innovates on Amazon"
+  slug: amazon-innovation-to-the-core
+  url: https://www.amazon.com/dp/1422102513?tag=taylormadetho-20
+  rel: sponsored
+  page: books
+
+- title: "Thriving on Chaos: Handbook for a Management Revolution on Amazon"
+  slug: amazon-thriving-on-chaos
+  url: https://www.amazon.com/dp/0060971843?tag=taylormadetho-20
+  rel: sponsored
+  page: books
+
+- title: "Competing Against Luck: The Story of Innovation and Customer Choice on Amazon"
+  slug: amazon-competing-against-luck
+  url: https://www.amazon.com/dp/0062435612?tag=taylormadetho-20
+  rel: sponsored
+  page: books
+
+- title: "Change by Design: How Design Thinking Transforms Organizations and Inspires Innovation on Amazon"
+  slug: amazon-change-by-design
+  url: https://www.amazon.com/dp/0061766089?tag=taylormadetho-20
+  rel: sponsored
+  page: books
+
+- title: "The Power of Customer Misbehavior: Drive Growth and Innovation by Learning from Your Customers on Amazon"
+  slug: amazon-the-power-of-customer-misbehavior
+  url: https://www.amazon.com/dp/1137348917?tag=taylormadetho-20
+  rel: sponsored
+  page: books
+
+- title: "Success through Failure: The Paradox of Design on Amazon"
+  slug: amazon-success-through-failure
+  url: https://www.amazon.com/dp/0691180997?tag=taylormadetho-20
+  rel: sponsored
+  page: books
+
+- title: "Risk, Uncertainty and Profit on Amazon"
+  slug: amazon-risk-uncertainty-and-profit
+  url: https://www.amazon.com/dp/1614276390?tag=taylormadetho-20
   rel: sponsored
   page: books
