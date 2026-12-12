@@ -88,26 +88,26 @@ layout: default
       {%- endif %}
       <li>
         {%- if ref_book -%}
-        <a class="book-reference-title" href="{{ ref_book.url | relative_url }}">{{ ref.title }}</a>
+        <a class="book-reference-title" href="{{ ref_book.url | relative_url }}">{{ ref.title | escape }}</a>
         {%- elsif ref.asin != blank and ref_redirect -%}
         {%- assign references_affiliate = true -%}
         <a class="book-reference-title" href="{{ ref_amazon_slug | prepend: '/' | append: '/' | relative_url }}" target="_blank" rel="sponsored noopener"
-          >{{ ref.title }}<span class="sr-only"> (opens in a new tab)</span></a
+          >{{ ref.title | escape }}<span class="sr-only"> (opens in a new tab)</span></a
         >
         {%- else -%}
-        <span class="book-reference-title">{{ ref.title }}</span>
+        <span class="book-reference-title">{{ ref.title | escape }}</span>
         {%- endif -%}
         {%- if ref.author != blank %}
-        <span class="book-reference-meta">by {{ ref.author }}</span>
+        <span class="book-reference-meta">by {{ ref.author | escape }}</span>
         {%- endif -%}
         {%- if ref.note != blank %}
-        <span class="book-reference-meta">({{ ref.note }})</span>
+        <span class="book-reference-meta">({{ ref.note | escape }})</span>
         {%- endif %}
       </li>
       {%- endfor %}
     </ul>
     {%- if page.reference_people != blank %}
-    <p class="book-reference-people">People mentioned: {{ page.reference_people | join: ", " }}</p>
+    <p class="book-reference-people">People mentioned: {{ page.reference_people | join: ", " | escape }}</p>
     {%- endif %}
     {%- if references_affiliate %}
     <p class="disclosure">As an Amazon Associate I earn from qualifying purchases.</p>
