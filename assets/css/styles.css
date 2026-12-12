@@ -866,6 +866,44 @@ h3,
   line-height: 1.4;
 }
 
+.book-references {
+  margin-top: 2.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+}
+
+.prose .book-references h2 {
+  margin: 0 0 0.7rem;
+  font-size: 1.2rem;
+  letter-spacing: -0.022em;
+  line-height: 1.3;
+}
+
+.prose .book-references ul {
+  margin: 0 0 0.75rem;
+}
+
+.prose .book-references li + li {
+  margin-top: 0.35rem;
+}
+
+.book-reference-meta {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.prose .book-references .book-reference-people,
+.prose .book-references .disclosure {
+  margin: 0.4rem 0 0;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+.book-references + .book-original-notes {
+  margin-top: 1.5rem;
+}
+
 .shot {
   margin: 1.15rem 0 1.45rem;
 }

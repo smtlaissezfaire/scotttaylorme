@@ -67,6 +67,53 @@ layout: default
   <div class="book-notes">
     {{ content }}
   </div>
+  {%- comment -%}
+    References: front matter `references:` (title, author, optional note,
+    asin, slug) and optional `reference_people:` text. A reference links to
+    its book page when _books/<slug>.md exists, else to the /amazon-<slug>/
+    redirect in _data/outbound.yml when it has an asin, else plain text.
+  {%- endcomment -%}
+  {%- if page.references and page.references.size > 0 %}
+  {%- assign references_affiliate = false -%}
+  <section class="book-references" aria-label="References">
+    <h2>References</h2>
+    <ul>
+      {%- for ref in page.references %}
+      {%- assign ref_book = nil -%}
+      {%- assign ref_redirect = nil -%}
+      {%- if ref.slug != blank -%}
+        {%- assign ref_book = site.books | where: "slug", ref.slug | first -%}
+        {%- assign ref_amazon_slug = ref.slug | prepend: "amazon-" -%}
+        {%- assign ref_redirect = site.data.outbound | where: "slug", ref_amazon_slug | first -%}
+      {%- endif %}
+      <li>
+        {%- if ref_book -%}
+        <a class="book-reference-title" href="{{ ref_book.url | relative_url }}">{{ ref.title }}</a>
+        {%- elsif ref.asin != blank and ref_redirect -%}
+        {%- assign references_affiliate = true -%}
+        <a class="book-reference-title" href="{{ ref_amazon_slug | prepend: '/' | append: '/' | relative_url }}" target="_blank" rel="sponsored noopener"
+          >{{ ref.title }}<span class="sr-only"> (opens in a new tab)</span></a
+        >
+        {%- else -%}
+        <span class="book-reference-title">{{ ref.title }}</span>
+        {%- endif -%}
+        {%- if ref.author != blank %}
+        <span class="book-reference-meta">by {{ ref.author }}</span>
+        {%- endif -%}
+        {%- if ref.note != blank %}
+        <span class="book-reference-meta">({{ ref.note }})</span>
+        {%- endif %}
+      </li>
+      {%- endfor %}
+    </ul>
+    {%- if page.reference_people != blank %}
+    <p class="book-reference-people">People mentioned: {{ page.reference_people | join: ", " }}</p>
+    {%- endif %}
+    {%- if references_affiliate %}
+    <p class="disclosure">As an Amazon Associate I earn from qualifying purchases.</p>
+    {%- endif %}
+  </section>
+  {%- endif %}
   {%- if page.original_notes and page.original_notes.size > 0 %}
   <section class="book-original-notes" aria-label="Original notes">
     <p>
