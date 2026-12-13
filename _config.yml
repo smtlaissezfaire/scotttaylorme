@@ -42,3 +42,7 @@ defaults:
       type: books
     values:
       layout: book
+  - scope:
+      path: "google29535f014811eec3.html"
+    values:
+      sitemap: false
