@@ -2,6 +2,11 @@
 # from _config.yml), or book (see below).
 # After adding or removing a slug, run: ruby script/generate_redirects.rb
 
+# Printed in the back matter / QR of The AI-Run Business.
+- title: The AI-Run Business
+  slug: aihelp
+  url: https://cal.com/ourlogins/ai-run-business
+
 - title: Podcast Obsession for Android
   slug: podcast-obsession-android
   url: https://website-production-13f70842.up.railway.app/android

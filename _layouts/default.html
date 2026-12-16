@@ -27,13 +27,12 @@
     {% endif %}
     {% if page.noindex %}
     <meta name="robots" content="noindex, nofollow" />
-    {% else %}
-    <link rel="canonical" href="{{ page.url | absolute_url }}" />
     {% endif %}
     {% if redirect_target != blank %}
-    <noscript>
-      <meta http-equiv="refresh" content="2;url={{ redirect_target | escape }}" />
-    </noscript>
+    <link rel="canonical" href="{{ redirect_target | escape }}" />
+    <meta http-equiv="refresh" content="0; url={{ redirect_target | escape }}" />
+    {% elsif page.noindex != true %}
+    <link rel="canonical" href="{{ page.url | absolute_url }}" />
     {% endif %}
     {% include analytics.html %}
   </head>
