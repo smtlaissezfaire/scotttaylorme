@@ -154,6 +154,12 @@
   rel: sponsored
   page: books
 
+- title: "Traction on Amazon"
+  slug: amazon-traction
+  book: traction
+  rel: sponsored
+  page: books
+
 # Books referenced in book notes (references: in _books/*.md).
 
 - title: "The Goal: A Process of Ongoing Improvement on Amazon"
@@ -549,5 +555,11 @@
 - title: "Risk, Uncertainty and Profit on Amazon"
   slug: amazon-risk-uncertainty-and-profit
   url: https://www.amazon.com/dp/1614276390?tag=taylormadetho-20
+  rel: sponsored
+  page: books
+
+- title: "SPIN Selling on Amazon"
+  slug: amazon-spin-selling
+  url: https://www.amazon.com/dp/0070511136?tag=taylormadetho-20
   rel: sponsored
   page: books
