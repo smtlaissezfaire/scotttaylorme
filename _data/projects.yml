@@ -63,3 +63,9 @@
   description: Daily 5–10 minute poker lessons, each paired with its trading equivalent — pot odds become risk/reward, bankrolls become position sizing, tilt becomes revenge trading.
   url: https://pokerfortrading.com
   slug: poker-for-trading
+
+- name: Text Gino
+  tag: Accountability App
+  description: An accountability app where you tell Gino what you're going to do and when, and put money on it. He follows up by text and phone until it's done.
+  url: https://textgino.com
+  slug: textgino
